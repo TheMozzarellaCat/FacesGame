@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="config.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="FacesGame.SmokeTests\**\*.cs" />
+    <Compile Remove="FacesGame.Tests\**\*.cs" />
+    <EmbeddedResource Remove="FacesGame.SmokeTests\**\*" />
+    <EmbeddedResource Remove="FacesGame.Tests\**\*" />
+    <None Remove="FacesGame.SmokeTests\**\*" />
+    <None Remove="FacesGame.Tests\**\*" />
+  </ItemGroup>
+
+</Project>
