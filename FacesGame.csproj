@@ -4,12 +4,15 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
-    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
     <None Update="config.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="assets\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
@@ -21,6 +24,23 @@
     <EmbeddedResource Remove="FacesGame.Tests\**\*" />
     <None Remove="FacesGame.SmokeTests\**\*" />
     <None Remove="FacesGame.Tests\**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".github\copilot-instructions.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="RoleSelectionWindow.xaml.cs">
+      <DependentUpon>RoleSelectionWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="CharacterSelectionWindow.xaml.cs">
+      <DependentUpon>CharacterSelectionWindow.xaml</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>

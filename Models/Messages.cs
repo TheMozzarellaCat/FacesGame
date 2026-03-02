@@ -4,6 +4,7 @@ namespace FacesGame.Models;
 
 public static class MessageTypes
 {
+    public const string CharacterReady = "CHARACTER_READY";
     public const string GameStart = "GAME_START";
     public const string FinalGuess = "FINAL_GUESS";
     public const string GuessResult = "GUESS_RESULT";
@@ -20,6 +21,11 @@ public sealed class GameStartPayload
 {
     public string HostFaceId { get; init; } = string.Empty;
     public string ClientFaceId { get; init; } = string.Empty;
+}
+
+public sealed class CharacterReadyPayload
+{
+    public string FaceId { get; init; } = string.Empty;
 }
 
 public sealed class FinalGuessPayload
